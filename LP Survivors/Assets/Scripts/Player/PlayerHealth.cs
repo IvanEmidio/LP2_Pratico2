@@ -15,6 +15,13 @@ public class PlayerHealth : MonoBehaviour
     [Header("Damage Settings")]
     [SerializeField] private float invulnerabilityDuration = 1.5f; // Duration of invulnerability after taking damage, in seconds.
 
+    [Header("Visual Feedback")]
+    [SerializeField] private SpriteRenderer playerSpriteRenderer; // Reference to the player's SpriteRenderer for visual feedback during invulnerability.
+
+    private float blinkInterval = 0.1f; // Interval at which the player's sprite will blink during invulnerability, in seconds.
+    private float blinkTimer; // Timer to track the blinking effect during invulnerability.
+    private bool isSpriteVisible = true; // Flag to track the visibility state of the player's sprite during invulnerability.
+
     private bool isInvulnerable; // Flag to indicate if the player is currently invulnerable.
     private float invulnerabilityTimer; // Timer to track the remaining invulnerability time.
 
@@ -53,6 +60,20 @@ public class PlayerHealth : MonoBehaviour
             if (invulnerabilityTimer <= 0)
             {
                 isInvulnerable = false;
+                playerSpriteRenderer.enabled = true; // Ensure the player's sprite is visible after invulnerability ends
+                isSpriteVisible = true; // Reset the visibility state for future invulnerability periods
+            }
+        }
+
+        if(isInvulnerable)
+        {
+            blinkTimer -= Time.deltaTime; // Update the blink timer for visual feedback during invulnerability
+
+            if (blinkTimer <= 0)
+            {
+                isSpriteVisible = !isSpriteVisible; // Toggle the visibility state of the player's sprite
+                playerSpriteRenderer.enabled = isSpriteVisible; // Update the SpriteRenderer's enabled state based on the visibility flag
+                blinkTimer = blinkInterval; // Reset the blink timer for the next toggle
             }
         }
     }
