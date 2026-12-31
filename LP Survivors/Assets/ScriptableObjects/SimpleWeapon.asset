@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SimpleWeapon
   m_EditorClassIdentifier: Assembly-CSharp::SimpleWeapon
   fireInterval: 1
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 2794844708411646029, guid: cbaab83c8cdd8e841a17ec98ee332ac1, type: 3}
   projectileSpeed: 10
   damage: 10

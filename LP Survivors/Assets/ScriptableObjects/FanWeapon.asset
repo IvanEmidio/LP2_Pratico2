@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d1fb3d4b64fc5847ac2406b848d8a39, type: 3}
   m_Name: FanWeapon
   m_EditorClassIdentifier: Assembly-CSharp::FanWeapon
-  fireInterval: 1
-  projectilePrefab: {fileID: 0}
+  fireInterval: 1.5
+  projectilePrefab: {fileID: 2794844708411646029, guid: cbaab83c8cdd8e841a17ec98ee332ac1, type: 3}
   projectileSpeed: 10
   damage: 5
   fanAngle: 60

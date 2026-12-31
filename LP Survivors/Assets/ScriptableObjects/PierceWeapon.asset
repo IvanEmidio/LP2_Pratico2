@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5e01f6ef22ef4140b16a098365a1d9f, type: 3}
   m_Name: PierceWeapon
   m_EditorClassIdentifier: Assembly-CSharp::PierceWeapon
-  fireInterval: 1
-  projectilePrefab: {fileID: 0}
+  fireInterval: 1.75
+  projectilePrefab: {fileID: 2794844708411646029, guid: cbaab83c8cdd8e841a17ec98ee332ac1, type: 3}
   projectileSpeed: 10
   damage: 8
   maxTargets: 3
