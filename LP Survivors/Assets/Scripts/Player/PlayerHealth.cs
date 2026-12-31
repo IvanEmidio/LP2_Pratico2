@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 /// <summary>
 /// This class manages the player's health, including taking damage, and handling invulnerability periods after taking damage.
@@ -28,12 +29,15 @@ public class PlayerHealth : MonoBehaviour
     /// </summary>
     public int MaxHealth => maxHealth;
 
+    public event Action<int, int> OnHealthChanged; // Event triggered when the player's health changes.
+
     /// <summary>
     /// Initializes the player's health to the maximum value at the start of the game.
     /// </summary>
     private void Start()
     {
         currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth); // Notify listeners of the initial health state.
     }
 
     /// <summary>
@@ -74,7 +78,7 @@ public class PlayerHealth : MonoBehaviour
         isInvulnerable = true; // Set the player to be invulnerable after taking damage
         invulnerabilityTimer = invulnerabilityDuration; // Reset the invulnerability timer
 
-        Debug.Log("Player Health: " + currentHealth);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth); // Notify listeners of the updated health state
 
         // Check if the player has died
         if (currentHealth <= 0)
