@@ -4,7 +4,7 @@ using System;
 /// <summary>
 /// This class manages the player's health, including taking damage, and handling invulnerability periods after taking damage.
 /// </summary>
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IDamageable
 {
     [Header("Health Settings")]
     [SerializeField] private int maxHealth = 100; // The maximum health of the player.
