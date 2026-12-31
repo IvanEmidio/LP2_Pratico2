@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// A simple weapon that fires a single projectile in a specified direction.
+/// </summary>
+[CreateAssetMenu(fileName = "SimpleWeapon", menuName = "LP Survivors/Weapons/Simple")]
 public class SimpleWeapon : WeaponStrategy
 {
     [Header("Projectile Settings")]

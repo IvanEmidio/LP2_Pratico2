@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// Weapon that fires a fan of projectiles in a spread pattern.
+/// </summary>
+[CreateAssetMenu(fileName = "FanWeapon", menuName = "LP Survivors/Weapons/Fan")]
 public class FanWeapon : WeaponStrategy
 {
     [Header("Projectile Settings")]

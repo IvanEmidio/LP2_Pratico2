@@ -1,16 +1,40 @@
 using UnityEngine;
 
-public class PierceWeapon : MonoBehaviour
+/// <summary>
+/// Weapon that fires a projectile capable of piercing multiple enemies.
+/// </summary>
+[CreateAssetMenu(fileName = "PierceWeapon", menuName = "LP Survivors/Weapons/Pierce")]
+public class PierceWeapon : WeaponStrategy
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("Projectile Settings")]
+    [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private float projectileSpeed = 10f;
+    [SerializeField] private int damage = 8;
 
-    // Update is called once per frame
-    void Update()
+    [Header("Pierce Settings")]
+    [SerializeField] private int maxTargets = 3;
+
+    /// <summary>
+    /// Fires a projectile that can pierce multiple enemies.
+    /// </summary>
+    /// <param name="firePoint">The position from which the projectile is fired.</param>
+    /// <param name="direction">The direction in which the projectile travels.</param>
+    public override void Fire(Transform firePoint, Vector2 direction)
     {
-        
+        if (projectilePrefab == null || firePoint == null)
+            return;
+
+        GameObject projectileObject = Instantiate(
+            projectilePrefab,
+            firePoint.position,
+            Quaternion.identity
+        );
+
+        Projectile projectile = projectileObject.GetComponent<Projectile>();
+
+        if (projectile != null)
+        {
+            projectile.Initialize(direction, projectileSpeed, damage, maxTargets);
+        }
     }
 }

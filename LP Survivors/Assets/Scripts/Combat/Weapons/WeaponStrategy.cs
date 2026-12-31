@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Base Class for all weapon strategies.
 /// </summary>
-public abstract class WeaponStrategy : MonoBehaviour
+public abstract class WeaponStrategy : ScriptableObject
 {
     [Header("Weapon Settings")]
     [SerializeField] private float fireInterval = 1f; // Time interval between consecutive shots, in seconds.
