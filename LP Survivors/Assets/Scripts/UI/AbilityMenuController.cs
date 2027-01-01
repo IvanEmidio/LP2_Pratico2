@@ -53,6 +53,10 @@ public class AbilityMenuController : MonoBehaviour
     [SerializeField] private ProtectionStrategy heavyProtection;
     [SerializeField] private ProtectionStrategy periodicProtection;
 
+    /// Text element to display the description of the currently selected ability.
+    [Header("Ability Description")]
+    [SerializeField] private TMPro.TMP_Text abilityDescriptionText;
+
     private bool isMenuOpen; // Flag to track the menu's open/closed state.
 
     /// <summary>
@@ -61,6 +65,7 @@ public class AbilityMenuController : MonoBehaviour
     private void Start()
     {
         menuPanel.SetActive(false); // Ensure the menu is closed at the start of the game.
+        UpdateAbilityDescription("Select an ability to see its description.");
         isMenuOpen = false; // Initialize the menu state to closed.
     }
 
@@ -156,6 +161,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectSimpleWeapon()
     {
         abilityManager.SelectWeapon(simpleWeapon);
+        UpdateAbilityDescription("Automatically fires one projectile towards the nearest enemy."); // Update the ability description text to show the selected weapon's description.
         RefreshAbilityButtons();
     }
 
@@ -165,6 +171,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectFanWeapon()
     {
         abilityManager.SelectWeapon(fanWeapon);
+        UpdateAbilityDescription("Fires five projectiles in a spread pattern, dealing less damage per projectile."); // Update the ability description text to show the selected weapon's description.
         RefreshAbilityButtons();
     }
 
@@ -174,6 +181,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectPierceWeapon()
     {
         abilityManager.SelectWeapon(pierceWeapon);
+        UpdateAbilityDescription("	Fires a projectile that can pierce through multiple enemies."); // Update the ability description text to show the selected weapon's description.
         RefreshAbilityButtons();
     }
 
@@ -183,6 +191,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectNormalMovement()
     {
         abilityManager.SelectMovement(normalMovement);
+        UpdateAbilityDescription("Moves at a normal speed."); // Update the ability description text to show the selected movement's description.
         RefreshAbilityButtons();
     }
 
@@ -192,6 +201,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectSprintMovement()
     {
         abilityManager.SelectMovement(sprintMovement);
+        UpdateAbilityDescription("Increases the player's movement speed."); // Update the ability description text to show the selected movement's description.
         RefreshAbilityButtons();
     }
 
@@ -201,6 +211,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectGhostMovement()
     {
         abilityManager.SelectMovement(ghostMovement);
+        UpdateAbilityDescription("Reduces movement speed but allows the player to pass through enemies."); // Update the ability description text to show the selected movement's description.
         RefreshAbilityButtons();
     }
 
@@ -210,6 +221,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectNormalProtection()
     {
         abilityManager.SelectProtection(normalProtection);
+        UpdateAbilityDescription("Provides no additional damage reduction or special protection."); // Update the ability description text to show the selected protection's description.
         RefreshAbilityButtons();
     }
 
@@ -219,6 +231,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectHeavyProtection()
     {
         abilityManager.SelectProtection(heavyProtection);
+        UpdateAbilityDescription("Reduces incoming damage but limits the player's maximum movement speed."); // Update the ability description text to show the selected protection's description.
         RefreshAbilityButtons();
     }
 
@@ -228,6 +241,7 @@ public class AbilityMenuController : MonoBehaviour
     public void SelectPeriodicProtection()
     {
         abilityManager.SelectProtection(periodicProtection);
+        UpdateAbilityDescription("Absorbs one incoming hit and recharges after a cooldown."); // Update the ability description text to show the selected protection's description.
         RefreshAbilityButtons();
     }
 
@@ -251,5 +265,13 @@ public class AbilityMenuController : MonoBehaviour
         }
 
         button.colors = colors; // Apply the updated color settings to the button.
+    }
+
+    /// <summary>
+    /// Updates the ability description displayed in the menu.
+    /// </summary>
+    private void UpdateAbilityDescription(string description)
+    {
+        abilityDescriptionText.text = description;
     }
 }
