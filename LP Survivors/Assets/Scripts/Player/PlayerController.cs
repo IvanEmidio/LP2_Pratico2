@@ -27,7 +27,7 @@ public class PlayerController : MonoBehaviour
     [Header("Collision Settings")]
     [SerializeField] private Collider2D playerCollider;
 
-    private bool isGhostActive; // Flag to indicate if the ghost movement ability is currently active
+    private bool isGhostActive; // Flag to indicate if the ghost movement ability is currently active.
 
     // Set to keep track of colliders that should be ignored for collision detection
     private readonly HashSet<Collider2D> ignoredEnemyColliders = new HashSet<Collider2D>(); 
@@ -84,14 +84,19 @@ public class PlayerController : MonoBehaviour
     {
         float currentSpeed = movementSpeed;
 
-        // If there is an active movement strategy, get the modified speed from it.
         if (activeMovement != null)
-            currentSpeed = activeMovement.GetMovementSpeed(movementSpeed);
+            currentSpeed = activeMovement.GetMovementSpeed(currentSpeed);
 
-        Vector2 movement = movementInput * currentSpeed; // Calculate the movement vector based on input and speed.
+        PlayerHealth playerHealth = GetComponent<PlayerHealth>();
+
+        if (playerHealth != null && playerHealth.ActiveProtection != null)
+            currentSpeed = playerHealth.ActiveProtection.GetMovementSpeed(currentSpeed);
+
+        Vector2 movement = movementInput * currentSpeed;
 
         playerRigidBody.MovePosition(
-            playerRigidBody.position + movement * Time.fixedDeltaTime); // Move the player to the new position based on the calculated movement vector.
+            playerRigidBody.position + movement * Time.fixedDeltaTime
+        );
     }
 
     /// <summary>

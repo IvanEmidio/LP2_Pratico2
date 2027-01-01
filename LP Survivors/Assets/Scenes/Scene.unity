@@ -1227,6 +1227,7 @@ MonoBehaviour:
   moveAction: {fileID: -7031181603727248170, guid: 588e8c0aa661c8b47b5740a928552dff, type: 3}
   playerRigidBody: {fileID: 817011900}
   activeMovement: {fileID: 11400000, guid: b67a85addde01074abef8d895e423157, type: 2}
+  playerCollider: {fileID: 817011899}
 --- !u!58 &817011899
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1380,6 +1381,7 @@ MonoBehaviour:
   maxHealth: 100
   invulnerabilityDuration: 1.5
   playerSpriteRenderer: {fileID: 817011901}
+  activeProtection: {fileID: 11400000, guid: 7818bf4d4ccd60b4fa729d447361f9d0, type: 2}
 --- !u!114 &817011904
 MonoBehaviour:
   m_ObjectHideFlags: 0

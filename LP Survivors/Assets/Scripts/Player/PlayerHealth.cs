@@ -18,12 +18,22 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [Header("Visual Feedback")]
     [SerializeField] private SpriteRenderer playerSpriteRenderer; // Reference to the player's SpriteRenderer for visual feedback during invulnerability.
 
+    [Header("Protection Ability")]
+    [SerializeField] private ProtectionStrategy activeProtection; // The currently active protection ability that modifies how damage is handled.
+
+    private bool periodicShieldCharged = true;
+
     private float blinkInterval = 0.1f; // Interval at which the player's sprite will blink during invulnerability, in seconds.
     private float blinkTimer; // Timer to track the blinking effect during invulnerability.
     private bool isSpriteVisible = true; // Flag to track the visibility state of the player's sprite during invulnerability.
 
     private bool isInvulnerable; // Flag to indicate if the player is currently invulnerable.
     private float invulnerabilityTimer; // Timer to track the remaining invulnerability time.
+
+    /// <summary>
+    /// Gets the currently active protection ability.
+    /// </summary>
+    public ProtectionStrategy ActiveProtection => activeProtection;
 
     /// <summary>
     /// Gets the player's current health.
@@ -89,6 +99,16 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             return;
         }
 
+        // Check if the active protection absorbs the attack.
+        if (activeProtection != null)
+        {
+            // If the active protection is a PeriodicProtection, check if it can absorb the damage.
+            if (activeProtection.TryAbsorbDamage(ref periodicShieldCharged))
+                return;
+
+            damageAmount = activeProtection.CalculateDamage(damageAmount); // Calculate the reduced damage based on the active protection strategy.
+        }
+
         currentHealth -= damageAmount; // Reduce current health by the damage amount
 
         if (currentHealth < 0)
@@ -126,5 +146,21 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private void TestTakeDamage()
     {
         TakeDamage(25);
+    }
+
+    /// <summary>
+    /// Changes the currently active protection ability.
+    /// </summary>
+    /// <param name="newProtection">The protection strategy to activate.</param>
+    public void SetProtection(ProtectionStrategy newProtection)
+    {
+        if (newProtection == null)
+            return;
+
+        activeProtection = newProtection; // Update the active protection strategy
+
+        // If the new protection strategy is a PeriodicProtection, set the periodicShieldCharged flag to true
+        if (activeProtection is PeriodicProtection)
+            periodicShieldCharged = true;
     }
 }

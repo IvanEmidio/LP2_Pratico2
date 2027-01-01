@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Reduces incoming damage but limits movement speed.
+/// Protection that reduces incoming damage but limits movement speed.
 /// </summary>
 [CreateAssetMenu(fileName = "HeavyProtection", menuName = "LP Survivors/Protection/Heavy")]
 public class HeavyProtection : ProtectionStrategy
@@ -17,7 +17,7 @@ public class HeavyProtection : ProtectionStrategy
     }
 
     /// Indicates that this protection does not absorb any damage.
-    public override bool AbsorbsDamage()
+    public override bool TryAbsorbDamage(ref bool isCharged)
     {
         return false;
     }
