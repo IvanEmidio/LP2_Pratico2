@@ -18,6 +18,10 @@ public class PlayerController : MonoBehaviour
     [Header("Components")]
     [SerializeField] private Rigidbody2D playerRigidBody;
 
+    /// Reference to the active movement strategy (Normal, Sprint, Ghost)
+    [Header("Movement Ability")]
+    [SerializeField] private MovementStrategy activeMovement;
+
     private Vector2 movementInput;
 
     /// <summary>
@@ -52,26 +56,42 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // Read the movement input from the InputActionReference and store it in the movementInput variable.
         movementInput = moveAction.action.ReadValue<Vector2>();
         
-
+        // Clamp the movement input to ensure it doesn't exceed a magnitude of 1, preventing faster diagonal movement.
         movementInput = Vector2.ClampMagnitude(movementInput, 1f);
 
     }
 
     /// <summary>
-    /// Moves the player based on the input received in Update. 
-    /// This is done in FixedUpdate to ensure consistent physics calculations.
+    /// Moves the player based on the input and the active movement strategy. 
+    /// This method is called at a fixed interval to ensure consistent physics updates.
     /// </summary>
     private void FixedUpdate()
     {
-        if(playerRigidBody == null)
-        {
-            return;
-        }
+        float currentSpeed = movementSpeed;
 
-        Vector2 movement = movementInput * movementSpeed * Time.fixedDeltaTime;
-        playerRigidBody.MovePosition(playerRigidBody.position + movement);
+        // If there is an active movement strategy, get the modified speed from it.
+        if (activeMovement != null)
+            currentSpeed = activeMovement.GetMovementSpeed(movementSpeed);
+
+        Vector2 movement = movementInput * currentSpeed; // Calculate the movement vector based on input and speed.
+
+        playerRigidBody.MovePosition(
+            playerRigidBody.position + movement * Time.fixedDeltaTime); // Move the player to the new position based on the calculated movement vector.
+    }
+
+    /// <summary>
+    /// Changes the currently active movement ability.
+    /// </summary>
+    /// <param name="newMovement">The movement strategy to activate.</param>
+    public void SetMovement(MovementStrategy newMovement)
+    {
+        if (newMovement == null)
+            return;
+
+        activeMovement = newMovement;
     }
 }
 
