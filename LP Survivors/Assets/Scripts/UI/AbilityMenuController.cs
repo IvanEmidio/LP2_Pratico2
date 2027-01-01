@@ -111,6 +111,7 @@ public class AbilityMenuController : MonoBehaviour
     {
         isMenuOpen = true; // Set the menu state to open.
         RefreshAbilityButtons(); // Update the interactable state of all ability buttons based on unlocked abilities.
+        UpdateSelectedAbilityDescription(); // Update the ability description to show the currently selected ability.
         menuPanel.SetActive(true); // Activate the menu panel to make it visible.
         Time.timeScale = 0f; // Pause the game by setting the time scale to zero.
     }
@@ -273,5 +274,18 @@ public class AbilityMenuController : MonoBehaviour
     private void UpdateAbilityDescription(string description)
     {
         abilityDescriptionText.text = description;
+    }
+
+    /// <summary>
+    /// Displays the description of the currently selected ability.
+    /// </summary>
+    private void UpdateSelectedAbilityDescription()
+    {
+        if (abilityManager.SelectedWeapon == simpleWeapon)
+            UpdateAbilityDescription("Automatically fires one projectile towards the nearest enemy.");
+        else if (abilityManager.SelectedWeapon == fanWeapon)
+            UpdateAbilityDescription("Fires five projectiles in a spread pattern, dealing less damage per projectile.");
+        else if (abilityManager.SelectedWeapon == pierceWeapon)
+            UpdateAbilityDescription("Fires a projectile that can pierce through multiple enemies.");
     }
 }
