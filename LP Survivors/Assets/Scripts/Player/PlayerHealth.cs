@@ -45,6 +45,42 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     /// </summary>
     public int MaxHealth => maxHealth;
 
+    /// <summary>
+    /// Gets whether the periodic shield is currently charged.
+    /// </summary>
+    public bool IsPeriodicShieldCharged => periodicShieldCharged;
+
+    /// <summary>
+    /// Gets the remaining time until the periodic shield recharges.
+    /// </summary>
+    public float PeriodicShieldTimeRemaining
+    {
+        get
+        {   
+            // If the periodic shield is charged, there is no remaining time.
+            if (periodicShieldCharged)
+                return 0f;
+
+            return Mathf.Max(0f, activeProtection is PeriodicProtection periodicProtection
+                ? periodicProtection.RechargeDuration - periodicShieldTimer
+                : 0f); // Return the remaining recharge time for the periodic shield, ensuring it doesn't go below zero.
+        }
+    }
+
+    /// <summary>
+    /// Gets the recharge duration of the active periodic shield.
+    /// </summary>
+    public float PeriodicShieldRechargeDuration
+    {
+        get
+        {
+            if (activeProtection is PeriodicProtection periodicProtection)
+                return periodicProtection.RechargeDuration;
+
+            return 0f;
+        }
+    }
+
     private float periodicShieldTimer;  // Timer to track the recharge time for the periodic shield.
 
     private bool periodicShieldInitialized; // Flag to indicate if the periodic shield has been initialized.
