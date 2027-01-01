@@ -1331,6 +1331,7 @@ GameObject:
   - component: {fileID: 817011898}
   - component: {fileID: 817011903}
   - component: {fileID: 817011904}
+  - component: {fileID: 817011905}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1527,6 +1528,27 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   detectionRadius: 10
+--- !u!114 &817011905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 817011897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 302b930656331dc45b659888ff51ebd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilityManager
+  weaponController: {fileID: 817011904}
+  playerController: {fileID: 817011898}
+  playerHealth: {fileID: 817011903}
+  initialWeapon: {fileID: 11400000, guid: 4f2f08cea81ab6d44ac3fb6677225fb1, type: 2}
+  initialMovement: {fileID: 11400000, guid: b67a85addde01074abef8d895e423157, type: 2}
+  initialProtection: {fileID: 11400000, guid: 7818bf4d4ccd60b4fa729d447361f9d0, type: 2}
+  unlockedWeapons: []
+  unlockedMovements: []
+  unlockedProtections: []
 --- !u!1 &1237235109
 GameObject:
   m_ObjectHideFlags: 0
