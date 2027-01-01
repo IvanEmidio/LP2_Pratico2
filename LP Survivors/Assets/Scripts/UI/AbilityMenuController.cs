@@ -125,16 +125,131 @@ public class AbilityMenuController : MonoBehaviour
     /// </summary>
     private void RefreshAbilityButtons()
     {
-        simpleButton.interactable = abilityManager.UnlockedWeapons.Contains(simpleWeapon);
-        fanButton.interactable = abilityManager.UnlockedWeapons.Contains(fanWeapon);
-        pierceButton.interactable = abilityManager.UnlockedWeapons.Contains(pierceWeapon);
+        simpleButton.interactable = abilityManager.UnlockedWeapons.Contains(simpleWeapon); // Enable the Simple weapon button if the ability is unlocked.
+        fanButton.interactable = abilityManager.UnlockedWeapons.Contains(fanWeapon); // Enable the Fan weapon button if the ability is unlocked.
+        pierceButton.interactable = abilityManager.UnlockedWeapons.Contains(pierceWeapon); // Enable the Pierce weapon button if the ability is unlocked.
 
-        normalMovementButton.interactable = abilityManager.UnlockedMovements.Contains(normalMovement);
-        sprintButton.interactable = abilityManager.UnlockedMovements.Contains(sprintMovement);
-        ghostButton.interactable = abilityManager.UnlockedMovements.Contains(ghostMovement);
+        normalMovementButton.interactable = abilityManager.UnlockedMovements.Contains(normalMovement); // Enable the Normal movement button if the ability is unlocked.
+        sprintButton.interactable = abilityManager.UnlockedMovements.Contains(sprintMovement); // Enable the Sprint movement button if the ability is unlocked.
+        ghostButton.interactable = abilityManager.UnlockedMovements.Contains(ghostMovement); // Enable the Ghost movement button if the ability is unlocked.
 
-        normalProtectionButton.interactable = abilityManager.UnlockedProtections.Contains(normalProtection);
-        heavyButton.interactable = abilityManager.UnlockedProtections.Contains(heavyProtection);
-        periodicButton.interactable = abilityManager.UnlockedProtections.Contains(periodicProtection);
+        normalProtectionButton.interactable = abilityManager.UnlockedProtections.Contains(normalProtection); // Enable the Normal protection button if the ability is unlocked.
+        heavyButton.interactable = abilityManager.UnlockedProtections.Contains(heavyProtection); // Enable the Heavy protection button if the ability is unlocked.
+        periodicButton.interactable = abilityManager.UnlockedProtections.Contains(periodicProtection); // Enable the Periodic protection button if the ability is unlocked.
+
+        UpdateButtonColor(simpleButton, abilityManager.SelectedWeapon == simpleWeapon); // Update the visual state of the Simple weapon button based on whether it is currently selected.
+        UpdateButtonColor(fanButton, abilityManager.SelectedWeapon == fanWeapon); // Update the visual state of the Fan weapon button based on whether it is currently selected.
+        UpdateButtonColor(pierceButton, abilityManager.SelectedWeapon == pierceWeapon); // Update the visual state of the Pierce weapon button based on whether it is currently selected.
+
+        UpdateButtonColor(normalMovementButton, abilityManager.SelectedMovement == normalMovement); // Update the visual state of the Normal movement button based on whether it is currently selected.
+        UpdateButtonColor(sprintButton, abilityManager.SelectedMovement == sprintMovement); // Update the visual state of the Sprint movement button based on whether it is currently selected.
+        UpdateButtonColor(ghostButton, abilityManager.SelectedMovement == ghostMovement); // Update the visual state of the Ghost movement button based on whether it is currently selected.
+
+        UpdateButtonColor(normalProtectionButton, abilityManager.SelectedProtection == normalProtection); // Update the visual state of the Normal protection button based on whether it is currently selected.
+        UpdateButtonColor(heavyButton, abilityManager.SelectedProtection == heavyProtection); // Update the visual state of the Heavy protection button based on whether it is currently selected.
+        UpdateButtonColor(periodicButton, abilityManager.SelectedProtection == periodicProtection); // Update the visual state of the Periodic protection button based on whether it is currently selected.
+    }
+
+    /// <summary>
+    /// Selects the Simple weapon.
+    /// </summary>
+    public void SelectSimpleWeapon()
+    {
+        abilityManager.SelectWeapon(simpleWeapon);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Fan weapon.
+    /// </summary>
+    public void SelectFanWeapon()
+    {
+        abilityManager.SelectWeapon(fanWeapon);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Pierce weapon.
+    /// </summary>
+    public void SelectPierceWeapon()
+    {
+        abilityManager.SelectWeapon(pierceWeapon);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Normal movement ability.
+    /// </summary>
+    public void SelectNormalMovement()
+    {
+        abilityManager.SelectMovement(normalMovement);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Sprint movement ability.
+    /// </summary>
+    public void SelectSprintMovement()
+    {
+        abilityManager.SelectMovement(sprintMovement);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Ghost movement ability.
+    /// </summary>
+    public void SelectGhostMovement()
+    {
+        abilityManager.SelectMovement(ghostMovement);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Normal protection ability.
+    /// </summary>
+    public void SelectNormalProtection()
+    {
+        abilityManager.SelectProtection(normalProtection);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Heavy protection ability.
+    /// </summary>
+    public void SelectHeavyProtection()
+    {
+        abilityManager.SelectProtection(heavyProtection);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Selects the Periodic protection ability.
+    /// </summary>
+    public void SelectPeriodicProtection()
+    {
+        abilityManager.SelectProtection(periodicProtection);
+        RefreshAbilityButtons();
+    }
+
+    /// <summary>
+    /// Updates the visual appearance of an ability button.
+    /// </summary>
+    private void UpdateButtonColor(Button button, bool isSelected)
+    {
+        ColorBlock colors = button.colors;
+
+        // Change the button's color based on whether it is selected or not.
+        if (isSelected)
+        {
+            colors.normalColor = Color.green;
+            colors.selectedColor = Color.green;
+        }
+        else
+        {
+            colors.normalColor = Color.white;
+            colors.selectedColor = Color.white;
+        }
+
+        button.colors = colors; // Apply the updated color settings to the button.
     }
 }
