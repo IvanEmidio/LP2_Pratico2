@@ -48,7 +48,7 @@ public class FanWeapon : WeaponStrategy
 
             if(projectile != null)
             {
-                projectile.Initialize(projectileDirection, projectileSpeed, damage, 1); // Initialize the projectile with direction, speed, and damage
+                projectile.Initialize(projectileDirection, projectileSpeed, damage, 1, firePoint.root); // Initialize the projectile with direction, speed, and damage
             }
         }
     }

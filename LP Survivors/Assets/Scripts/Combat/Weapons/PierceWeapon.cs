@@ -34,7 +34,7 @@ public class PierceWeapon : WeaponStrategy
 
         if (projectile != null)
         {
-            projectile.Initialize(direction, projectileSpeed, damage, maxTargets);
+            projectile.Initialize(direction, projectileSpeed, damage, maxTargets, firePoint.root); // Initialize the projectile with direction, speed, damage, and max targets
         }
     }
 }

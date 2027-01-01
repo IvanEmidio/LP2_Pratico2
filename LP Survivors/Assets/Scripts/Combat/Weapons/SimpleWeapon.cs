@@ -33,7 +33,7 @@ public class SimpleWeapon : WeaponStrategy
 
         if (projectile != null)
         {
-            projectile.Initialize(direction, projectileSpeed, damage, 1); // Initialize the projectile with direction, speed, and damage
+            projectile.Initialize(direction, projectileSpeed, damage, 1, firePoint.root); // Initialize the projectile with direction, speed, and damage
         }
     }
 }
