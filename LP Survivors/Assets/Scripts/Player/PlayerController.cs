@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 /// <summary>
 /// Controls the player's movement based on input actions.
@@ -21,6 +22,15 @@ public class PlayerController : MonoBehaviour
     /// Reference to the active movement strategy (Normal, Sprint, Ghost)
     [Header("Movement Ability")]
     [SerializeField] private MovementStrategy activeMovement;
+
+    /// Indicates whether the player can pass through enemies based on the active movement strategy.
+    [Header("Collision Settings")]
+    [SerializeField] private Collider2D playerCollider;
+
+    private bool isGhostActive; // Flag to indicate if the ghost movement ability is currently active
+
+    // Set to keep track of colliders that should be ignored for collision detection
+    private readonly HashSet<Collider2D> ignoredEnemyColliders = new HashSet<Collider2D>(); 
 
     private Vector2 movementInput;
 
@@ -55,6 +65,8 @@ public class PlayerController : MonoBehaviour
         {
             return;
         }
+
+        //UpdateGhostCollision();
 
         // Read the movement input from the InputActionReference and store it in the movementInput variable.
         movementInput = moveAction.action.ReadValue<Vector2>();
@@ -92,6 +104,30 @@ public class PlayerController : MonoBehaviour
             return;
 
         activeMovement = newMovement;
+    }
+
+    /// <summary>
+    /// Updates the player's collision settings based on the active movement strategy.
+    /// If the active movement strategy allows passing through enemies, the player's collider will ignore collisions with
+    /// enemy colliders. Otherwise, collisions will be enabled.
+    /// </summary>
+    private void UpdateGhostCollision()
+    {
+        bool shouldBeGhost = activeMovement != null && 
+            activeMovement.CanPassThroughEnemies; // Determine if the player should be in ghost mode based on the active movement strategy.
+        
+        if(shouldBeGhost == isGhostActive)
+            return;
+        
+        isGhostActive = shouldBeGhost; // Update the ghost mode status.
+
+        // Update the collision settings for all enemy colliders in the 
+        // ignoredEnemyColliders set based on the current ghost mode status.
+        foreach (Collider2D enemyCollider in ignoredEnemyColliders)
+        {
+            if (enemyCollider != null)
+                Physics2D.IgnoreCollision(playerCollider, enemyCollider, isGhostActive);
+        }
     }
 }
 
