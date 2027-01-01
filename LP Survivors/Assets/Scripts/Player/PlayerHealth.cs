@@ -40,11 +40,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     /// </summary>
     public int CurrentHealth => currentHealth;
     
-
     /// <summary>
     /// Gets the player's maximum health.
     /// </summary>
     public int MaxHealth => maxHealth;
+
+    private float periodicShieldTimer;  // Timer to track the recharge time for the periodic shield.
+
+    private bool periodicShieldInitialized; // Flag to indicate if the periodic shield has been initialized.
 
     public event Action<int, int> OnHealthChanged; // Event triggered when the player's health changes.
 
@@ -84,6 +87,19 @@ public class PlayerHealth : MonoBehaviour, IDamageable
                 isSpriteVisible = !isSpriteVisible; // Toggle the visibility state of the player's sprite
                 playerSpriteRenderer.enabled = isSpriteVisible; // Update the SpriteRenderer's enabled state based on the visibility flag
                 blinkTimer = blinkInterval; // Reset the blink timer for the next toggle
+            }
+        }
+
+        // Recharge the periodic shield only while it is selected.
+        if (activeProtection is PeriodicProtection periodicProtection && !periodicShieldCharged)
+        {
+            periodicShieldTimer += Time.deltaTime; // Update the recharge timer for the periodic shield
+
+            // Check if the recharge duration has been reached to recharge the shield
+            if (periodicShieldTimer >= periodicProtection.RechargeDuration)
+            {
+                periodicShieldCharged = true;
+                periodicShieldTimer = 0f;
             }
         }
     }
@@ -157,10 +173,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (newProtection == null)
             return;
 
-        activeProtection = newProtection; // Update the active protection strategy
+        activeProtection = newProtection; // Set the new protection strategy as the active protection.
 
-        // If the new protection strategy is a PeriodicProtection, set the periodicShieldCharged flag to true
-        if (activeProtection is PeriodicProtection)
+        // If the new protection is a PeriodicProtection and it hasn't been initialized yet, initialize it.
+        if (activeProtection is PeriodicProtection && !periodicShieldInitialized)
+        {
             periodicShieldCharged = true;
+            periodicShieldTimer = 0f;
+            periodicShieldInitialized = true;
+        }
     }
 }
