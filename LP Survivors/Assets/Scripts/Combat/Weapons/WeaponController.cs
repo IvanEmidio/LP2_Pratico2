@@ -68,4 +68,16 @@ public class WeaponController : MonoBehaviour
 
         return nearestEnemy;
     }
+
+    /// <summary>
+    /// Changes the currently active weapon.
+    /// </summary>
+    /// <param name="newWeapon">The weapon strategy to activate.</param>
+    public void SetWeapon(WeaponStrategy newWeapon)
+    {
+        if (newWeapon == null)
+            return;
+
+        activeWeapon = newWeapon;
+    }
 }
