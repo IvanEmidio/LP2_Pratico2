@@ -20,6 +20,17 @@ public class Projectile : MonoBehaviour
     private float lifetimeTimer; // Timer to track the remaining lifetime of the projectile.
     private Transform owner; 
 
+    private Rigidbody2D projectileRigidBody; // Reference to the Rigidbody2D component for physics-based movement.
+
+    /// <summary>
+    /// Initializes the projectile's Rigidbody2D component when the projectile is instantiated. 
+    /// This ensures that the projectile can interact with the physics system correctly.
+    /// </summary>
+    private void Awake()
+    {
+        projectileRigidBody = GetComponent<Rigidbody2D>();
+    }
+
     private HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>(); // Keeps track of targets that have already been damaged by this projectile.
     /// <summary>
     /// Initializes the projectile with its firing characteristics.
@@ -43,7 +54,10 @@ public class Projectile : MonoBehaviour
     }
 
     /// <summary>
-    /// Handles collision detection with other objects. If the projectile collides with an object that implements IDamageable and is not the owner, it applies damage and tracks the hit. If the maximum number of targets is reached, the projectile is destroyed.
+    /// Handles collision detection with other objects. 
+    /// If the projectile collides with an object that implements IDamageable and is not the owner, 
+    /// it applies damage and tracks the hit. 
+    /// If the maximum number of targets is reached, the projectile is destroyed.
     /// </summary>
     /// <param name="other">The collider that triggered the collision.</param>
     private void OnTriggerEnter2D(Collider2D other)
@@ -71,7 +85,7 @@ public class Projectile : MonoBehaviour
     }
 
     /// <summary>
-    /// Updates the projectile's position based on its speed and direction, and handles its lifetime. If the lifetime expires, the projectile is destroyed.
+    /// Updates the projectile's lifetime timer and destroys the projectile when its lifetime expires. 
     /// </summary>
     private void Update()
     {
@@ -80,9 +94,21 @@ public class Projectile : MonoBehaviour
         if (lifetimeTimer <= 0f)
         {
             Destroy(gameObject);
-            return;
         }
+    }
 
-        transform.position += (Vector3)(direction * projectileSpeed * Time.deltaTime);
+    /// <summary>
+    /// Moves the projectile in its specified direction at the defined speed. 
+    /// This method is called at a fixed interval to ensure consistent physics updates.
+    /// </summary>
+    private void FixedUpdate()
+    {
+        if (lifetimeTimer <= 0f)
+            return;
+
+        Vector2 newPosition = projectileRigidBody.position
+            + direction * projectileSpeed * Time.fixedDeltaTime;
+
+        projectileRigidBody.MovePosition(newPosition);
     }
 }
